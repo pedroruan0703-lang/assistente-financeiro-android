@@ -1,3 +1,4 @@
+
 name: Gerar APK Android
 
 on:
@@ -21,7 +22,9 @@ jobs:
           java-version: '17'
 
       - name: Configurar Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools'
 
       - name: Configurar Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -36,3 +39,4 @@ jobs:
         with:
           name: Assistente-Financeiro-APK
           path: app/build/outputs/apk/debug/app-debug.apk
+
