@@ -1,0 +1,27 @@
+ASSISTENTE FINANCEIRO — COMO GERAR O APK NO WINDOWS
+
+OPÇÃO A — ANDROID STUDIO (RECOMENDADA)
+1. Instale o Android Studio: https://developer.android.com/studio
+2. Extraia Assistente_Financeiro_Android_Projeto.zip para uma pasta, por exemplo C:\Projetos\AssistenteFinanceiroAndroid.
+3. Abra o Android Studio e escolha Open. Selecione a pasta AssistenteFinanceiroAndroid (a pasta que contém settings.gradle e build.gradle).
+4. Aguarde o Android Studio configurar o projeto e instalar os componentes do Android SDK solicitados.
+5. Se o Android Studio avisar que o projeto não tem Gradle Wrapper, use a opção de criar/gerar o wrapper oferecida pelo próprio Android Studio. Se não aparecer, abra o Terminal do Android Studio após instalar o Gradle e execute: gradle wrapper --gradle-version 8.7
+6. Execute Build > Build Bundle(s) / APK(s) > Build APK(s).
+7. Ao terminar, clique em Locate na notificação. O APK de teste estará em:
+   app\build\outputs\apk\debug\app-debug.apk
+8. Envie esse APK para o celular Android, abra o arquivo e autorize a instalação de apps dessa origem quando o Android solicitar.
+
+OPÇÃO B — COMPILAÇÃO AUTOMÁTICA PELO GITHUB ACTIONS
+O projeto inclui .github/workflows/build-apk.yml. Ao publicar o projeto em um repositório GitHub com Actions habilitado, o GitHub compila o APK automaticamente.
+1. Crie um repositório no GitHub.
+2. Envie todos os arquivos e pastas deste projeto para o repositório (não envie apenas o ZIP).
+3. Abra a aba Actions e selecione “Build Assistente Financeiro APK”. Se necessário, clique em Run workflow.
+4. Quando terminar, abra a execução concluída e baixe o artefato “Assistente-Financeiro-APK”.
+5. Dentro do ZIP do artefato estará app-debug.apk.
+
+INFORMAÇÕES IMPORTANTES
+- O projeto gera um APK debug para instalação e testes pessoais; não é um APK publicado na Play Store.
+- Esta versão abre o arquivo HTML dentro de uma tela Android WebView, sem abrir o Chrome.
+- Os registros ficam no armazenamento local do app. Desinstalar ou limpar os dados do app pode apagá-los; exporte cópias de segurança.
+- IA online, sincronização na nuvem, notificações Android agendadas e alertas WhatsApp ainda exigem desenvolvimento e integrações adicionais.
+- Não coloque senhas bancárias ou chaves secretas dentro do aplicativo.
