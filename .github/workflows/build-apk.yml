@@ -31,6 +31,9 @@ jobs:
         with:
           gradle-version: '8.7'
 
+      - name: Identificar certificado SHA-1 do APK de desenvolvimento
+        run: gradle :app:signingReport
+
       - name: Gerar APK
         run: gradle assembleDebug
 
