@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "687464028275",
+    "project_id": "assistente-financeiro-de687",
+    "storage_bucket": "assistente-financeiro-de687.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:687464028275:android:9fef3a6825cc93b5be7206",
+        "android_client_info": {
+          "package_name": "com.assistentefinanceiro.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "687464028275-e2d8f28gim1uluhmh8c05klapt7un0fn.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCXnTW5cz4Wu68qMISpDxI1saLj7FYJoos"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "687464028275-e2d8f28gim1uluhmh8c05klapt7un0fn.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
