@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "687464028275-k66ung180ro8gd26dv2ktub9mvlj9esg.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.assistentefinanceiro.app",
+            "certificate_hash": "c65dfe43be7c8e52cbfafd04846a61ceabccb58d"
+          }
+        },
+        {
           "client_id": "687464028275-e2d8f28gim1uluhmh8c05klapt7un0fn.apps.googleusercontent.com",
           "client_type": 3
         }
@@ -34,6 +42,9 @@
         }
       }
     }
+  ],
+  "configuration_version": "1"
+}
   ],
   "configuration_version": "1"
 }
