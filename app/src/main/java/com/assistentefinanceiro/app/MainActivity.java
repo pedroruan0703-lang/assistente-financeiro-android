@@ -10,6 +10,10 @@ import android.webkit.JavascriptInterface;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.UserProfileChangeRequest;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.FieldValue;
+import java.util.HashMap;
+import java.util.Map;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
@@ -17,6 +21,7 @@ import android.view.WindowManager;
 public class MainActivity extends Activity {
     private WebView webView;
     private FirebaseAuth firebaseAuth;
+    private FirebaseFirestore firestore;
     private boolean pageReady = false;
 
     private void publishAuthState(String message) {
@@ -72,6 +77,38 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void signOut() { firebaseAuth.signOut(); publishAuthState("Você saiu da conta."); }
     }
 
+    private void publishCloudResult(String callback, String payload, String message) {
+        if (webView == null || !pageReady) return;
+        runOnUiThread(() -> webView.evaluateJavascript(
+            callback + "(" + org.json.JSONObject.quote(payload == null ? "" : payload) + "," +
+            org.json.JSONObject.quote(message == null ? "" : message) + ");", null));
+    }
+
+    private class CloudBridge {
+        @JavascriptInterface public void getBackup() {
+            FirebaseUser user = firebaseAuth.getCurrentUser();
+            if (user == null) { publishCloudResult("window.onCloudBackupLoaded", "", "Entre na sua conta para sincronizar."); return; }
+            firestore.collection("users").document(user.getUid()).collection("backups").document("current").get()
+                .addOnSuccessListener(doc -> {
+                    String payload = doc.exists() ? doc.getString("payload") : "";
+                    publishCloudResult("window.onCloudBackupLoaded", payload, doc.exists() ? "Backup encontrado." : "Ainda não existe backup na nuvem.");
+                })
+                .addOnFailureListener(e -> publishCloudResult("window.onCloudBackupLoaded", "", "Erro ao buscar backup: " + e.getLocalizedMessage()));
+        }
+
+        @JavascriptInterface public void saveBackup(String payload) {
+            FirebaseUser user = firebaseAuth.getCurrentUser();
+            if (user == null) { publishCloudResult("window.onCloudBackupSaved", "", "Entre na sua conta para salvar na nuvem."); return; }
+            if (payload == null || payload.length() > 850000) { publishCloudResult("window.onCloudBackupSaved", "", "Backup muito grande ou inválido."); return; }
+            Map<String,Object> data = new HashMap<>();
+            data.put("payload", payload);
+            data.put("updatedAt", FieldValue.serverTimestamp());
+            firestore.collection("users").document(user.getUid()).collection("backups").document("current").set(data)
+                .addOnSuccessListener(v -> publishCloudResult("window.onCloudBackupSaved", "", "Backup salvo na nuvem."))
+                .addOnFailureListener(e -> publishCloudResult("window.onCloudBackupSaved", "", "Erro ao salvar backup: " + e.getLocalizedMessage()));
+        }
+    }
+
     private void applySystemBars() {
         getWindow().getDecorView().setSystemUiVisibility(0);
     }
@@ -83,6 +120,7 @@ public class MainActivity extends Activity {
         w.setStatusBarColor(android.graphics.Color.rgb(11,16,13));
         w.setNavigationBarColor(android.graphics.Color.rgb(11,16,13));
         firebaseAuth = FirebaseAuth.getInstance();
+        firestore = FirebaseFirestore.getInstance();
         webView = new WebView(this);
         webView.setBackgroundColor(android.graphics.Color.rgb(11,16,13));
         WebSettings settings = webView.getSettings();
@@ -97,6 +135,7 @@ public class MainActivity extends Activity {
         settings.setBuiltInZoomControls(false);
         webView.setWebChromeClient(new WebChromeClient());
         webView.addJavascriptInterface(new AuthBridge(), "AndroidAuth");
+        webView.addJavascriptInterface(new CloudBridge(), "AndroidCloud");
         webView.setWebViewClient(new WebViewClient() {
             @Override public void onPageFinished(WebView view, String url) {
                 pageReady = true;
