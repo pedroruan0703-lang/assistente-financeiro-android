@@ -43,7 +43,7 @@ const bills=new Map();[...parseArray(cloud[CLOUD_KEYS[3]]),...parseArray(local[C
 if(!local[CLOUD_KEYS[4]]&&cloud[CLOUD_KEYS[4]])merged[CLOUD_KEYS[4]]=cloud[CLOUD_KEYS[4]];
 return merged;}
 function applyCloudSnapshot(data){CLOUD_KEYS.forEach(k=>{if(data[k]!==undefined)localStorage.setItem(k,data[k]);});
-states=parseObject(localStorage.getItem(CHKEY));movements=parseArray(localStorage.getItem(MOVEKEY));reconcileChallengeProgress();monthlyBudgets=parseObject(localStorage.getItem('economias-monthly-budgets-v1'));bills=parseArray(localStorage.getItem('economias-bills-v1'));
+states=parseObject(localStorage.getItem(CHKEY));movements=parseArray(localStorage.getItem(MOVEKEY));reconcileChallengeProgress();migrateLegacyChallengeDeposits();reconcileChallengeProgress();monthlyBudgets=parseObject(localStorage.getItem('economias-monthly-budgets-v1'));bills=parseArray(localStorage.getItem('economias-bills-v1'));
 updateHome();renderFinance();renderControl();renderGrid();renderOptions();renderBills();}
 function saveCloudNow(){if(!cloudReady||cloudBusy||!window.AndroidCloud)return;cloudBusy=true;cloudPending=false;cloudStatus('Salvando seus dados na nuvem…');window.AndroidCloud.saveBackup(readCloudSnapshot());}
 function scheduleCloudSync(){if(!cloudReady)return;cloudPending=true;clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>{if(!cloudBusy)saveCloudNow();},1400);}
